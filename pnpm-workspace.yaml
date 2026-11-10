@@ -1,0 +1,10 @@
+# Pacotes do monorepo: os apps (web, api) e os pacotes compartilhados.
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Dependências com script de instalação que não precisamos rodar
+# (vinha de apps/web/pnpm-workspace.yaml).
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
