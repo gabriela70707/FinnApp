@@ -14,7 +14,11 @@ export function BotaoEntrarGoogle() {
   const parametros = useSearchParams();
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(
-    parametros.get("erro") ? "Não rolou entrar dessa vez. Tenta de novo?" : null,
+    parametros.get("erro") === "sessao"
+      ? "Sua sessão expirou. Entra de novo rapidinho?"
+      : parametros.get("erro")
+        ? "Não rolou entrar dessa vez. Tenta de novo?"
+        : null,
   );
 
   async function entrar() {

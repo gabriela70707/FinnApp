@@ -33,7 +33,7 @@ import type { Colecao } from "./tipos";
 type Novo<T> = Omit<T, "id">;
 
 export function useAcoes() {
-  const { estado, despachar, hoje, competencia, orcamentoHoje } = useFinancas();
+  const { estado, despachar, importar, hoje, competencia, orcamentoHoje } = useFinancas();
   const { avisar, celebrar } = useCelebracao();
 
   return {
@@ -205,7 +205,7 @@ export function useAcoes() {
     },
 
     carregarExemplo() {
-      despachar({ tipo: "substituirTudo", estado: gerarDadosExemplo(hoje) });
+      importar(gerarDadosExemplo(hoje));
       avisar("Dados de exemplo carregados! Explore à vontade.", "🧪", "sucesso");
     },
   };

@@ -1,14 +1,10 @@
 /**
  * Formato do estado global do app no front-end.
  */
-import type { DadosFinanceiros, DataISO, ItemDesejo } from "@finnapp/shared";
+import type { DadosUsuario } from "@finnapp/shared";
 
-/** Tudo que o usuário registra, num único objeto (fácil de salvar/carregar). */
-export interface EstadoApp extends DadosFinanceiros {
-  itensDesejo: ItemDesejo[];
-  /** Dias em que o usuário fez o check-in "hoje não gastei nada". */
-  checkinsSemGasto: DataISO[];
-}
+/** Tudo que o usuário registra: o mesmo formato que a API devolve em GET /api/estado. */
+export type EstadoApp = DadosUsuario;
 
 /** Coleções que suportam as operações genéricas de adicionar/atualizar/remover. */
 export type Colecao =
