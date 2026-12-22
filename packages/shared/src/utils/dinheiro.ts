@@ -23,17 +23,21 @@ export function formatarMoeda(centavos: Centavos): string {
   return formatadorBRL.format(centavosParaReais(centavos));
 }
 
+/** Só pontos de milhar, sem decimais: "1.200", "1.234.567". */
+const PADRAO_MILHAR = /^[1-9]\d{0,2}(\.\d{3})+$/;
+
 /**
  * Converte o texto digitado pelo usuário em centavos.
- * Aceita formatos como "12", "12,5", "1.234,56", "R$ 1.234,56" e "1234.56".
+ * Aceita formatos como "12", "12,5", "1.200", "1.234,56", "R$ 1.234,56" e "1234.56".
  * Retorna `null` quando o texto não representa um valor válido.
  */
 export function converterTextoParaCentavos(texto: string): Centavos | null {
   const limpo = texto.replace(/[^\d.,]/g, "");
   if (limpo === "") return null;
 
-  // Com vírgula: padrão brasileiro (ponto = milhar, vírgula = decimal)
-  const normalizado = limpo.includes(",")
+  // Padrão brasileiro: ponto = milhar, vírgula = decimal
+  const pontoEhMilhar = limpo.includes(",") || PADRAO_MILHAR.test(limpo);
+  const normalizado = pontoEhMilhar
     ? limpo.replace(/\./g, "").replace(",", ".")
     : limpo;
 
