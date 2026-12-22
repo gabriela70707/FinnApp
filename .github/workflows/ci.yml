@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Um push novo cancela a execução anterior do mesmo branch
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Tipos, testes e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # O build exige estas variáveis, mas não acessa o Supabase: valores fictícios bastam
+      NEXT_PUBLIC_SUPABASE_URL: https://exemplo.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: chave-ficticia-do-ci
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # A versão do pnpm vem do campo "packageManager" do package.json
+      - name: Instalar o pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar as dependências
+        run: pnpm install --frozen-lockfile
+
+      - name: Conferir os tipos
+        run: pnpm typecheck
+
+      - name: Rodar os testes
+        run: pnpm test
+
+      - name: Gerar o build
+        run: pnpm build

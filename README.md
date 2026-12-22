@@ -11,6 +11,7 @@ e quanto dá para gastar hoje.
 
 [**Abrir o app**](https://finn-app-ten.vercel.app)
 
+[![CI](https://github.com/gabriela70707/FinnApp/actions/workflows/ci.yml/badge.svg)](https://github.com/gabriela70707/FinnApp/actions/workflows/ci.yml)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-1B1B2F)
 ![React 19](https://img.shields.io/badge/React-19-6B4EFF)
 ![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3DB2FF)
@@ -73,6 +74,7 @@ flowchart LR
 - **Isolamento no banco:** a API usa o token de cada pessoa, sem chave de administrador. O Row Level Security do Postgres garante que cada conta só acesse os próprios dados.
 - **Dinheiro em centavos:** os valores são números inteiros, sem erro de arredondamento.
 - **Operações atômicas:** pagar uma fatura e marcar as parcelas acontece em uma única transação.
+- **Integração contínua:** a cada push, o GitHub Actions confere os tipos, roda os testes das regras financeiras e gera o build.
 - **Um deploy só:** em produção, o Express roda dentro do Next, em `/api`. Em desenvolvimento, é um servidor separado.
 
 ### Tecnologias
@@ -83,6 +85,7 @@ flowchart LR
 | API | Node.js, Express 5, Zod |
 | Banco e login | Supabase (Postgres, Auth com Google) |
 | Monorepo | pnpm workspaces, TypeScript |
+| Testes e CI | Vitest, GitHub Actions |
 | Hospedagem | Vercel |
 
 ### Pastas
@@ -146,6 +149,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 | `pnpm dev:api` | Inicia a API na porta 3333 |
 | `pnpm build` | Gera a versão de produção do site e da API |
 | `pnpm typecheck` | Confere os tipos de todo o projeto |
+| `pnpm test` | Roda os testes das regras financeiras |
 
 ## Autoria e direitos
 
