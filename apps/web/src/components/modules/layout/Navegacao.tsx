@@ -41,7 +41,7 @@ export function Navegacao() {
 
       <ul className="flex justify-between md:flex-col md:gap-2">
         {ITENS_MENU.map((item) => {
-          const ativo = caminho.startsWith(item.href);
+          const ativo = caminho?.startsWith(item.href) ?? false;
           return (
             <li key={item.href} className="flex-1 md:flex-none">
               <Link

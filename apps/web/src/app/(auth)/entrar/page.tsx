@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BotaoEntrarGoogle } from "@/components/modules/auth/BotaoEntrarGoogle";
+import { InstalarApp } from "@/components/modules/instalar/InstalarApp";
 import { Mascote } from "@/components/modules/mascote/Mascote";
 import { Botao } from "@/components/ui/Botao";
 import { Cartao } from "@/components/ui/Cartao";
@@ -23,6 +24,7 @@ export default function PaginaEntrar() {
         <Suspense fallback={<Botao variante="neutro" tamanho="grande" disabled className="w-full">Entrar com Google</Botao>}>
           <BotaoEntrarGoogle />
         </Suspense>
+        <InstalarApp />
         <p className="text-xs text-tinta/50">FinnApp — sua grana sem drama.</p>
       </Cartao>
     </main>

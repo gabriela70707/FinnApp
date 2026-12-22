@@ -6,8 +6,13 @@
  */
 import { criarClienteSupabaseNavegador } from "@/lib/supabase/cliente";
 
-/** Endereço da API. Em produção, defina NEXT_PUBLIC_API_URL (ex.: https://api.seuapp.com). */
-const URL_API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3333";
+/**
+ * Endereço da API. Em produção ela roda no mesmo site (src/pages/api), então
+ * o endereço é vazio. NEXT_PUBLIC_API_URL só é preciso se ela for hospedada à parte.
+ */
+const URL_API =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === "production" ? "" : "http://localhost:3333");
 
 export class ErroApi extends Error {
   constructor(

@@ -14,9 +14,9 @@ export function BotaoEntrarGoogle() {
   const parametros = useSearchParams();
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(
-    parametros.get("erro") === "sessao"
+    parametros?.get("erro") === "sessao"
       ? "Sua sessão expirou. Entra de novo rapidinho?"
-      : parametros.get("erro")
+      : parametros?.get("erro")
         ? "Não rolou entrar dessa vez. Tenta de novo?"
         : null,
   );
@@ -27,7 +27,7 @@ export function BotaoEntrarGoogle() {
 
     // Repassa a página que a pessoa queria abrir antes de cair no login
     const retorno = new URL("/auth/callback", window.location.origin);
-    retorno.searchParams.set("proximo", destinoSeguro(parametros.get("proximo")));
+    retorno.searchParams.set("proximo", destinoSeguro(parametros?.get("proximo")));
 
     const supabase = criarClienteSupabaseNavegador();
     const { error } = await supabase.auth.signInWithOAuth({

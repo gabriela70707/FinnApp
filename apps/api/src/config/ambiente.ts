@@ -22,7 +22,13 @@ const esquemaAmbiente = z.object({
 export type Ambiente = z.infer<typeof esquemaAmbiente>;
 
 function carregarAmbiente(): Ambiente {
-  const resultado = esquemaAmbiente.safeParse(process.env);
+  const resultado = esquemaAmbiente.safeParse({
+    ...process.env,
+    // Dentro do Next (deploy único) o front já define estes dois valores: reaproveita
+    SUPABASE_URL: process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY:
+      process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  });
   if (!resultado.success) {
     console.error(
       "❌ Variáveis de ambiente inválidas (veja apps/api/.env.example):\n" +

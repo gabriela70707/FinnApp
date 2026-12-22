@@ -9,7 +9,8 @@ const raizMonorepo = path.join(__dirname, "..", "..");
 
 const nextConfig: NextConfig = {
   // @finnapp/shared é publicado como TypeScript puro (sem build): o Next transpila.
-  transpilePackages: ["@finnapp/shared"],
+  // "api" também: em produção o Express roda dentro do Next (src/pages/api).
+  transpilePackages: ["@finnapp/shared", "api"],
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,

@@ -47,8 +47,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Roda em tudo, menos arquivos estáticos, imagens e ícones.
+  // Roda em tudo, menos arquivos estáticos, imagens, ícones, arquivos do app
+  // instalável e a API (que confere o token sozinha e responde 401, não 307).
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icon|apple-icon|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!api/|manifest\\.webmanifest$|sw\\.js$|sem-internet\\.html$|_next/static|_next/image|favicon.ico|icon|apple-icon|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };
